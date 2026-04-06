@@ -3,9 +3,9 @@ name: DevSecOps Pipeline
 # Déclencher le pipeline à chaque push et pull request
 on:
   push:
-    branches: [ main, develop ]
+    branches: [ main, develop, master ]
   pull_request:
-    branches: [ main, develop ]
+    branches: [ main, develop, master ]
 
 jobs:
   security-scan:
