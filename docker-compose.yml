@@ -1,0 +1,50 @@
+version: '3.8'
+
+services:
+  # Application Flask vulnérable
+  vulnerable-app:
+    build:
+      context: ./app
+      dockerfile: Dockerfile
+    container_name: devsecops-vulnerable-app
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=development
+    networks:
+      - devsecops-network
+    volumes:
+      - /tmp:/tmp  # Pour la base de données SQLite
+
+  # ========== SECTION RÉSERVÉE POUR SOC ==========
+  # Ces services seront ajoutés plus tard pour la centralisation
+  # des logs et alertes de sécurité (ELK Stack, Splunk, etc.)
+  
+  # # elasticsearch:
+  #   image: docker.elastic.co/elasticsearch/elasticsearch:7.14.0
+  #   environment:
+  #     - discovery.type=single-node
+  #   ports:
+  #     - "9200:9200"
+  #   networks:
+  #     - devsecops-network
+  
+  # # logstash:
+  #   image: docker.elastic.co/logstash/logstash:7.14.0
+  #   volumes:
+  #     - ./logstash.conf:/usr/share/logstash/pipeline/logstash.conf
+  #   ports:
+  #     - "5000:5000"
+  #   networks:
+  #     - devsecops-network
+  
+  # # kibana:
+  #   image: docker.elastic.co/kibana/kibana:7.14.0
+  #   ports:
+  #     - "5601:5601"
+  #   networks:
+  #     - devsecops-network
+
+networks:
+  devsecops-network:
+    driver: bridge

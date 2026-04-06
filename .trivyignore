@@ -1,0 +1,10 @@
+# Trivy Ignore File
+# Ce fichier liste les vulnérabilités à ignorer lors des scans
+# Format : CVE-XXXX-XXXXX
+
+# Exemple : ignorer une vulnérabilité connue et acceptée
+# CVE-2021-12345
+
+# Pour cette démonstration, on veut voir TOUTES les vulnérabilités
+# donc ce fichier reste vide. Vous pouvez ajouter des CVE si vous avez
+# des faux positifs ou des risques acceptés.

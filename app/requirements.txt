@@ -1,0 +1,10 @@
+# Application Flask vulnérable
+Flask==2.3.0
+Werkzeug==2.3.0
+
+# ⚠️ Dépendances intentionnellement anciennes avec vulnérabilités connues
+# Ces versions contiennent des CVE pour démontrer les scans de sécurité
+requests==2.28.0
+
+# Nous garderons les versions récentes pour certaines dépendances
+# car certaines anciennes versions ne sont plus disponibles

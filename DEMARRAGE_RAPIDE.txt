@@ -1,0 +1,48 @@
+╔══════════════════════════════════════════════════════════════════════════╗
+║                                                                          ║
+║                   ⚡ DÉMARRAGE RAPIDE (5 MINUTES)                        ║
+║                                                                          ║
+║  Si vous êtes impatient(e), commencez par CECI!                         ║
+║                                                                          ║
+╚══════════════════════════════════════════════════════════════════════════╝
+
+
+🚀 LANCER LE PROJET EN 3 COMMANDES  :
+
+  cd C:\Users\Messaoud\Documents\DevSecOps
+  
+  docker build -t vulnerable-app:latest ./app
+  
+  docker-compose up -d
+
+
+✅ VÉRIFIER QUE ÇA MARCHE:
+
+  Ouvrir dans le navigateur: http://localhost:5000
+
+
+💥 EXPLOITER L'INJECTION SQL (copier-coller):
+
+  curl "http://localhost:5000/search?query=admin' OR '1'='1"
+
+
+🔍 SCANNER LES VULNÉRABILITÉS:
+
+  docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasecurity/trivy image vulnerable-app:latest
+
+
+📑 ARRÊTER:
+
+  docker-compose down
+
+
+════════════════════════════════════════════════════════════════════════════
+
+✅ C'EST CELA DEVRAIT SUFFIRE POUR COMMENCER!
+
+Pour le reste des détails et explications:
+  👉 Lire le README.md
+  👉 Lire le GUIDE_SIMPLE.txt
+
+
+════════════════════════════════════════════════════════════════════════════

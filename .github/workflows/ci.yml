@@ -1,0 +1,75 @@
+name: DevSecOps Pipeline
+
+# Déclencher le pipeline à chaque push et pull request
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  security-scan:
+    runs-on: ubuntu-latest
+    
+    steps:
+    # 1. Cloner le code
+    - name: Récupérer le code
+      uses: actions/checkout@v3
+      with:
+        fetch-depth: 0  # Nécessaire pour TruffleHog
+
+    # 2. Configurer Python
+    - name: Configurer Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.9'
+
+    # 3. Scanner TruffleHog (détection de secrets)
+    - name: TruffleHog - Scanner de secrets
+      uses: trufflesecurity/trufflehog@main
+      with:
+        path: ./
+        base: ${{ github.event.repository.default_branch }}
+        head: HEAD
+      continue-on-error: true  # Ne pas bloquer si secrets trouvés
+
+    # 4. SonarQube (optionnel - si vous avez un serveur)
+    # Décommentez cette section si vous avez un SonarQube en local
+    # - name: SonarQube Scanner
+    #   uses: sonarsource/sonarqube-scan-action@master
+    #   env:
+    #     SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
+    #     SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+
+    # 5. Installation des dépendances Python
+    - name: Installer Safety
+      run: pip install safety
+
+    # 6. Safety - Scanner de dépendances Python
+    - name: Safety - Vérifier les dépendances Python
+      run: |
+        cd app
+        safety check --json || true
+      continue-on-error: true
+
+    # 7. Construire l'image Docker
+    - name: Construire l'image Docker
+      run: |
+        docker build -t vulnerable-app:latest ./app
+
+    # 8. Trivy - Scanner de vulnérabilités sur l'image
+    - name: Trivy - Scanner d'image Docker
+      uses: aquasecurity/trivy-action@master
+      with:
+        image-ref: 'vulnerable-app:latest'
+        format: 'table'
+        exit-code: '0'  # Ne pas bloquer le pipeline
+        severity: 'CRITICAL,HIGH'
+      continue-on-error: true
+
+    # 9. Rapport final
+    - name: Rapport du scan
+      run: |
+        echo "=== SCAN DE SÉCURITÉ TERMINÉ ===" 
+        echo "Pipeline CI/CD DevSecOps complété"
+        echo "Les vulnérabilités détectées sont attendues pour la démonstration"
